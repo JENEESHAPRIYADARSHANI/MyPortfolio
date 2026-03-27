@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import profilePic from "../../assets/profile.jpg";
 
 export const Home = () => {
-  const phrases = ["Web Developer", "Full Stack Developer"];
+  const phrases = ["Software Engineer", "Full Stack Developer"];
   const [text, setText] = useState("");
   const [index, setIndex] = useState(0);
   const [isTyping, setIsTyping] = useState(true);
