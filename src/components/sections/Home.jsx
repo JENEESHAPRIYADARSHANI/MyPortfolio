@@ -70,9 +70,8 @@ export const Home = () => {
             </span>
           </h3>
           <br />
-          I am an enthusiastic undergraduate passionate about web development and innovation.
-          I thrive in dynamic environments, love problem-solving, and seek opportunities
-          to collaborate and make a meaningful impact through technology.
+          I am an enthusiastic undergraduate passionate about software development and innovation and
+          I am an intern Software Engineer who chase bugs.
         </p>
         <FloatingDoc />
       </motion.div>
