@@ -32,7 +32,7 @@ export const PersonalDetails = () => {
               { label: "Age", value: "23 Years" },
               { label: "Phone Number", value: "+94 70 12 85 962" },
               { label: "City", value: "Horana" },
-              { label: "Languages", value: "Sinhala | Tamil | English" }
+              { label: "Languages", value: "Sinhala | English | Tamil" }
             ].map((item, index) => (
               <div
                 key={index}
