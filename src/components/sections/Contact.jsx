@@ -45,7 +45,7 @@ export const Contact = () => {
           <SectionHeading
             eyebrow="Contact"
             title="Let's work together"
-            subtitle="I'm open to graduate and software engineering roles. Drop me a message and I'll get back to you."
+            subtitle="I'm open to backend software engineering roles, especially in financial technology. Drop me a message and I'll get back to you."
           />
           <div className="grid gap-6 lg:grid-cols-5">
             <div className="card p-7 lg:col-span-2 flex flex-col gap-5">

@@ -1,18 +1,75 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, X } from "lucide-react";
+import { ArrowUpRight, Award, Boxes, Database, Hand, Shirt, X } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { RevealOnScroll } from "../RevealOnScroll";
 import { SectionHeading } from "../SectionHeading";
 import logoImg from "../../assets/logo.png";
 import quickplateImg from "../../assets/quickplate.jpg";
-import portfolioImg from "../../assets/portfolio.png";
 
 const projects = [
   {
+    title: "Hastha — Sinhala Sign Language Recognition",
+    role: "Final Year Project",
+    badge: "Published research",
+    icon: Hand,
+    gradient: "from-fuchsia-500/40 via-accent/30 to-accent-2/30",
+    tech: ["Python", "TensorFlow", "Keras", "MediaPipe", "BiGRU"],
+    summary:
+      "Desktop app that recognises Sinhala Sign Language in real time and shows live subtitles during video calls for Deaf students.",
+    details: [
+      "Built a desktop application that recognises Sinhala Sign Language in real time and shows live text subtitles during video calls, so Deaf students can take part more easily.",
+      "Trained a BiGRU deep learning model on MediaPipe landmarks, reaching 94.90% accuracy, and analysed results on unseen signers to find where the model needed improvement.",
+      "Published at NSRIT and accepted at ICCMM.",
+    ],
+  },
+  {
+    title: "Enterprise Microservices for a Bag Manufacturer",
+    role: "Backend Developer",
+    icon: Boxes,
+    gradient: "from-accent/40 via-sky-500/20 to-accent-2/30",
+    tech: ["Java", "Spring Boot", "Keycloak", "Docker", "AWS", "REST"],
+    github:
+      "https://github.com/JENEESHAPRIYADARSHANI/Bag-Inventory-Management-System/tree/main/Backend/inventory-service",
+    summary:
+      "Microservices backend secured with Keycloak and deployed as independent Docker services on AWS.",
+    details: [
+      "Built a microservices-based backend with Spring Boot for an enterprise bag manufacturing company.",
+      "Secured the services with Keycloak and deployed them as independent services on AWS using Docker, with REST APIs for communication between services.",
+    ],
+  },
+  {
+    title: "Elegance Clothing Web Application",
+    role: "Full-Stack Java Developer",
+    icon: Shirt,
+    gradient: "from-rose-500/30 via-accent/20 to-amber-400/20",
+    tech: ["Java", "JSP", "Servlets", "JDBC", "MySQL"],
+    github: "https://github.com/JENEESHAPRIYADARSHANI/ProjectElegance",
+    summary:
+      "Online clothing store with inventory and order management and dynamic product listings.",
+    details: [
+      "Built a full-stack Java web application for online clothing sales.",
+      "Includes inventory and order management, dynamic product listings and MySQL database integration using JDBC.",
+    ],
+  },
+  {
+    title: "StarBag Advanced Database System",
+    role: "Database Developer",
+    icon: Database,
+    gradient: "from-emerald-500/30 via-accent-2/20 to-accent/30",
+    tech: ["SQL", "SSMS", "PHP", "Chart.js", "JavaScript"],
+    github: "https://github.com/hiran00/starbag_dashboard",
+    summary:
+      "Database-driven inventory dashboard using SQL triggers and stored procedures.",
+    details: [
+      "Built a database-driven inventory dashboard backed by SQL Server triggers and stored procedures.",
+      "Used Chart.js to visualise sales trends and track stock levels.",
+    ],
+  },
+  {
     title: "Ovinray Hotel Management System",
     role: "Team Lead · Backend Developer",
-    tech: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
+    tech: ["PHP", "MySQL", "JavaScript", "Bootstrap", "HTML", "CSS"],
     image: logoImg,
     github: "https://github.com/JENEESHAPRIYADARSHANI/room-reservation-system",
     linkedin:
@@ -39,20 +96,19 @@ const projects = [
       "I implemented real-time order tracking so customers can follow orders live and talk to delivery staff, plus automated email notifications.",
     ],
   },
-  {
-    title: "Personal Portfolio",
-    role: "Design & Frontend",
-    tech: ["React", "Tailwind CSS", "Framer Motion", "Vite"],
-    image: portfolioImg,
-    github: "https://github.com/JENEESHAPRIYADARSHANI/MyPortfolio",
-    live: "https://jeneeshapriyadarshani.github.io/MyPortfolio/",
-    summary: "This site — a fast, responsive single-page portfolio with smooth motion.",
-    details: [
-      "Built with React and Vite, styled with Tailwind CSS v4 and animated with Framer Motion.",
-      "All content lives in one data file, so keeping it up to date is a one-file change.",
-    ],
-  },
 ];
+
+const Cover = ({ project, className = "" }) =>
+  project.image ? (
+    <img src={project.image} alt={project.title} className={`object-cover ${className}`} />
+  ) : (
+    <div
+      className={`relative grid place-items-center bg-gradient-to-br ${project.gradient} ${className}`}
+    >
+      <div className="absolute inset-0 bg-grid opacity-60" />
+      <project.icon size={56} strokeWidth={1.4} className="relative text-white/90" />
+    </div>
+  );
 
 const ProjectModal = ({ project, onClose }) => {
   useEffect(() => {
@@ -83,7 +139,7 @@ const ProjectModal = ({ project, onClose }) => {
         >
           <X size={18} />
         </button>
-        <img src={project.image} alt={project.title} className="h-64 w-full object-cover" />
+        <Cover project={project} className="h-64 w-full" />
         <div className="p-7">
           <p className="font-mono text-xs uppercase tracking-widest text-accent-2">{project.role}</p>
           <h3 className="mt-2 text-2xl font-bold text-white">{project.title}</h3>
@@ -137,7 +193,7 @@ export const Projects = () => {
           <SectionHeading
             eyebrow="Projects"
             title="Things I've built"
-            subtitle="A selection of team and personal projects. Click a card for the full story."
+            subtitle="From published deep-learning research to Spring Boot microservices. Click a card for the full story."
           />
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((p) => (
@@ -147,15 +203,14 @@ export const Projects = () => {
                 className="card card-hover group cursor-pointer overflow-hidden flex flex-col"
               >
                 <div className="relative h-48 overflow-hidden">
-                  <img
-                    src={p.image}
-                    alt={p.title}
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  <Cover
+                    project={p}
+                    className="h-full w-full transition duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-panel via-transparent" />
-                  {p.live && (
-                    <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-400/90 px-3 py-1 text-xs font-semibold text-ink">
-                      <span className="h-1.5 w-1.5 rounded-full bg-ink" /> Live
+                  {p.badge && (
+                    <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-amber-300/90 px-3 py-1 text-xs font-semibold text-ink">
+                      <Award size={12} /> {p.badge}
                     </span>
                   )}
                 </div>

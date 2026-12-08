@@ -14,6 +14,24 @@ import qasLogo from "../../assets/qas.jpeg";
 
 const certifications = [
   {
+    title: "NestJS for Beginners",
+    issuer: "LinkedIn Learning · Jan 2026",
+    logo: [linkedinLogo],
+    keyAreas: ["NestJS", "Backend"],
+  },
+  {
+    title: "Learn MongoDB",
+    issuer: "LinkedIn Learning · Jan 2026",
+    logo: [linkedinLogo],
+    keyAreas: ["MongoDB", "Databases"],
+  },
+  {
+    title: "What is Generative AI?",
+    issuer: "LinkedIn Learning · Jul 2025",
+    logo: [linkedinLogo],
+    keyAreas: ["Generative AI"],
+  },
+  {
     title: "Career Essentials in Software Development",
     issuer: "Microsoft & LinkedIn",
     logo: [microsoftLogo, linkedinLogo],
@@ -108,12 +126,15 @@ export const Certificate = () => {
             subtitle="Courses and certifications I've completed alongside my degree."
           />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {visible.map((cert) => (
-              <a
-                key={cert.link}
-                href={cert.link}
-                target="_blank"
-                rel="noopener noreferrer"
+            {visible.map((cert) => {
+              const Wrapper = cert.link ? "a" : "div";
+              const linkProps = cert.link
+                ? { href: cert.link, target: "_blank", rel: "noopener noreferrer" }
+                : {};
+              return (
+              <Wrapper
+                key={cert.title + cert.issuer}
+                {...linkProps}
                 className="card card-hover group flex flex-col p-6"
               >
                 <div className="flex items-start justify-between">
@@ -127,10 +148,12 @@ export const Certificate = () => {
                       />
                     ))}
                   </div>
-                  <ArrowUpRight
-                    size={18}
-                    className="text-gray-500 transition group-hover:text-white group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  />
+                  {cert.link && (
+                    <ArrowUpRight
+                      size={18}
+                      className="text-gray-500 transition group-hover:text-white group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    />
+                  )}
                 </div>
                 <h3 className="mt-5 text-base font-semibold text-white leading-snug">{cert.title}</h3>
                 <p className="mt-1 text-sm text-gray-500">{cert.issuer}</p>
@@ -139,8 +162,9 @@ export const Certificate = () => {
                     <span key={a} className="chip">{a}</span>
                   ))}
                 </div>
-              </a>
-            ))}
+              </Wrapper>
+              );
+            })}
           </div>
 
           {certifications.length > INITIAL && (

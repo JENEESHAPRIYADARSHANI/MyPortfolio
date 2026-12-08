@@ -6,6 +6,7 @@ import { Navbar } from "./components/Navbar";
 import { MobileMenu } from "./components/MobileMenu";
 import { Home } from "./components/sections/Home";
 import { About } from "./components/sections/About";
+import { Experience } from "./components/sections/Experience";
 import { Accademics } from "./components/sections/Accademics";
 import { Projects } from "./components/sections/Projects";
 import { Certificate } from "./components/sections/Certificate";
@@ -41,6 +42,7 @@ function App() {
           <main>
             <Home />
             <About />
+            <Experience />
             <Accademics />
             <Projects />
             <Certificate />

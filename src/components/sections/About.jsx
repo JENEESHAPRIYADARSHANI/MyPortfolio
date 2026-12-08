@@ -1,54 +1,10 @@
+import { Trophy } from "lucide-react";
 import { RevealOnScroll } from "../RevealOnScroll";
 import { SectionHeading } from "../SectionHeading";
 import { Education } from "../Education";
 import { PersonalDetails } from "../Personaldetails";
 import SkillsStack from "../SkillsStack";
-
-import htmlImage from "../../assets/html.svg";
-import cssImage from "../../assets/css.png";
-import jsImage from "../../assets/js.svg";
-import reactImage from "../../assets/react.svg";
-import tailwindImage from "../../assets/tailwind.svg";
-import phpImage from "../../assets/php.svg";
-import javaImage from "../../assets/java.svg";
-import cSharpImage from "../../assets/cSharp.svg";
-import pythonImage from "../../assets/python.svg";
-import aspCoreImage from "../../assets/aspCore.png";
-import mysqlImage from "../../assets/mySql.jpeg";
-
-const skills = [
-  {
-    id: 1,
-    title: "Frontend",
-    skills: [
-      { name: "HTML", image: htmlImage },
-      { name: "CSS", image: cssImage },
-      { name: "JavaScript", image: jsImage },
-      { name: "React", image: reactImage },
-      { name: "Tailwind CSS", image: tailwindImage },
-    ],
-  },
-  {
-    id: 2,
-    title: "Backend & Languages",
-    skills: [
-      { name: "PHP", image: phpImage },
-      { name: "Java", image: javaImage },
-      { name: "C#", image: cSharpImage },
-      { name: "Python", image: pythonImage },
-    ],
-  },
-  {
-    id: 3,
-    title: "Frameworks",
-    skills: [{ name: "ASP.NET Core", image: aspCoreImage }],
-  },
-  {
-    id: 4,
-    title: "Database",
-    skills: [{ name: "MySQL", image: mysqlImage }],
-  },
-];
+import { achievements, skills } from "../../data/profile";
 
 export const About = () => (
   <section id="about" className="py-28 px-4">
@@ -57,7 +13,7 @@ export const About = () => (
         <SectionHeading
           eyebrow="About me"
           title="A little about who I am"
-          subtitle="Freshly graduated with First Class Honours in Computer Science, I enjoy turning ideas into well-structured, user-friendly software across the full stack."
+          subtitle="A First Class Honours Computer Science graduate who enjoys backend engineering — designing APIs, wiring up auth and payments, and making systems easy to debug. I'm used to agile teams, testing my code properly, and explaining things clearly."
         />
         <div className="grid gap-5 lg:grid-cols-5">
           <div className="lg:col-span-3">
@@ -66,6 +22,22 @@ export const About = () => (
           <div className="lg:col-span-2">
             <PersonalDetails />
           </div>
+        </div>
+
+        <div className="mt-5 grid gap-5 md:grid-cols-3">
+          {achievements.map((a) => (
+            <div key={a.title} className="card card-hover flex gap-4 p-6">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-amber-400/10 text-amber-300">
+                <Trophy size={18} />
+              </span>
+              <div>
+                <p className="font-semibold text-white leading-snug">{a.title}</p>
+                <p className="mt-1 text-sm text-gray-400">
+                  {a.detail} · {a.year}
+                </p>
+              </div>
+            </div>
+          ))}
         </div>
       </RevealOnScroll>
 
