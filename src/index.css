@@ -1,84 +1,140 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-ink: #07080d;
+  --color-panel: #0e1018;
+  --color-accent: #7c8cff;
+  --color-accent-2: #22d3ee;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
 html,
 body {
   margin: 0;
   padding: 0;
-  font-family: "Space Grotesk", sans-serif;
-  background: #0a0a0a;
-  color: #f3f4f6;
-
+  font-family: var(--font-sans);
+  background: var(--color-ink);
+  color: #e5e7eb;
+  -webkit-font-smoothing: antialiased;
 }
 
-.inline-block {
-  display: inline-block;
-  border-right: 4px solid white; /* The cursor effect */
-  animation: typing 3s steps(25) 1s forwards, blink 0.75s step-end infinite;
+::selection {
+  background: rgba(124, 140, 255, 0.35);
 }
 
+/* Subtle grid backdrop */
+.bg-grid {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center top, black 30%, transparent 75%);
+}
 
+.text-gradient {
+  background: linear-gradient(90deg, #a5b4fc, #7c8cff 40%, #22d3ee);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
 
+/* Glass card */
+.card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1.25rem;
+  backdrop-filter: blur(12px);
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
 
-@layer utilities {
-  @keyframes blink {
-    0%,
-    100% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0;
-    }
+.card-hover:hover {
+  border-color: rgba(124, 140, 255, 0.45);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -20px rgba(124, 140, 255, 0.35);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  background: rgba(124, 140, 255, 0.1);
+  border: 1px solid rgba(124, 140, 255, 0.25);
+  color: #c7d2fe;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
   }
-
-  .animate-blink {
-    animation: blink 0.8s step-end infinite;
+  50% {
+    opacity: 0;
   }
+}
+.animate-blink {
+  animation: blink 0.9s step-end infinite;
+}
 
-  @keyframes loading {
-    0% {
-      transform: translateX(-100%);
-    }
-    100% {
-      transform: translateX(250%);
-    }
+@keyframes loading {
+  0% {
+    transform: translateX(-100%);
   }
-
-  @keyframes typing {
-    from {
-      width: 0;
-    }
-    to {
-      width: 100%;
-    }
+  100% {
+    transform: translateX(250%);
   }
+}
+.animate-loading-bar {
+  animation: loading 0.9s ease infinite;
+}
 
-  
-  
-
-  .animate-loading-bar {
-    animation: loading 0.8s ease infinite;
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
   }
-
-  @keyframes slideIn {
-    0% {
-      transform: translateY(-20px);
-      opacity: 0;
-    }
-    100% {
-      transform: translateY(0);
-      opacity: 1;
-    }
+  50% {
+    transform: translateY(-12px);
   }
-  
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
 }
 
 .reveal {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
 }
-
 .reveal.visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .animate-float,
+  .animate-blink {
+    animation: none;
+  }
 }

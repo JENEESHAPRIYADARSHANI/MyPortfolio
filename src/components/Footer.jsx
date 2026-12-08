@@ -1,29 +1,34 @@
-import React from "react";
-import { FaFacebook, FaTwitter, FaInstagram, FaLinkedin } from "react-icons/fa"; // Social media icons
+import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
+import { profile } from "../data/profile";
 
 export const Footer = () => {
-  return (
-    <footer className="bg-white/10 text-white py-10 mt-10">
-      <div className="container mx-auto px-4">
-        <div className="flex flex-col sm:flex-row justify-between items-center">
-          <p className="text-center sm:text-left mb-4 sm:mb-0">
-            &copy; Jeneesha. All Rights Reserved.
-          </p>
+  const links = [
+    { href: profile.socials.github, icon: FaGithub, label: "GitHub" },
+    { href: profile.socials.linkedin, icon: FaLinkedin, label: "LinkedIn" },
+    { href: profile.socials.instagram, icon: FaInstagram, label: "Instagram" },
+  ];
 
-          <div className="flex space-x-4">
-            
-           
-            <a href="https://www.instagram.com/jeneesha_priyadarshani/profilecard" className="text-white hover:text-pink-500">
-              <FaInstagram size={24} />
+  return (
+    <footer className="border-t border-white/10 mt-10">
+      <div className="max-w-6xl mx-auto px-4 py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p className="text-sm text-gray-500">
+          © {new Date().getFullYear()} {profile.name}. Built with React & Tailwind CSS.
+        </p>
+        <div className="flex gap-3">
+          {links.map(({ href, icon: Icon, label }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={label}
+              className="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-gray-400 transition hover:border-accent/50 hover:text-white"
+            >
+              <Icon size={18} />
             </a>
-            <a href="www.linkedin.com/in/jeneesha-priyadarshani-40734a253" className="text-white hover:text-blue-700">
-              <FaLinkedin size={24} />
-            </a>
-          </div>
+          ))}
         </div>
       </div>
     </footer>
   );
 };
-
-

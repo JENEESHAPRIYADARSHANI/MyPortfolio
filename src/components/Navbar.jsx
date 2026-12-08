@@ -1,66 +1,83 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { Menu } from "lucide-react";
+import { navLinks } from "./navLinks";
 
 export const Navbar = ({ menuOpen, setMenuOpen }) => {
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("#home");
+
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
   }, [menuOpen]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(`#${e.target.id}`);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    navLinks.forEach(({ href }) => {
+      const el = document.querySelector(href);
+      if (el) observer.observe(el);
+    });
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      observer.disconnect();
+    };
+  }, []);
+
   return (
     <nav
-      className="fixed top-0 w-full z-50 bg-[rgba(10, 10, 10, 0.8)] 
-      backdrop-blur-lg border-b border-white/10 shadow-lg font-[Space Grotesk]"
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+        scrolled ? "py-3" : "py-5"
+      }`}
     >
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="flex  items-center justify-between h-16">
-          <a href="#home" className="font-mono text-2xl font-bold text-white">
-            {" "}
-            Jeneesha<span className="text-blue-500"></span>{" "}
+      <div className="max-w-6xl mx-auto px-4">
+        <div
+          className={`flex items-center justify-between rounded-full px-5 h-14 transition-all duration-300 ${
+            scrolled
+              ? "bg-panel/70 backdrop-blur-xl border border-white/10 shadow-lg shadow-black/30"
+              : "border border-transparent"
+          }`}
+        >
+          <a href="#home" className="flex items-center gap-2 font-semibold text-white">
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-accent to-accent-2 text-sm font-bold text-ink">
+              J
+            </span>
+            <span className="tracking-tight">Jeneesha</span>
           </a>
 
-          <div
-            className="w-7 h-5 relative cursor-pointer z-40 md:hidden"
-            onClick={() => setMenuOpen((prev) => !prev)}
-          >
-            &#9776;
+          <div className="hidden md:flex items-center gap-1">
+            {navLinks.map(({ href, label }) => (
+              <a
+                key={href}
+                href={href}
+                className={`relative rounded-full px-4 py-2 text-sm transition-colors ${
+                  active === href
+                    ? "text-white bg-white/10"
+                    : "text-gray-400 hover:text-white"
+                }`}
+              >
+                {label}
+              </a>
+            ))}
           </div>
 
-          <div className="hidden md:flex text-2xl items-center font-mono space-x-8">
-            <a
-              href="#home"
-              className="text-lg text-gray-300 hover:text-white transition-colors"
-            >
-              Home
-            </a>
-            <a
-              href="#about"
-              className="text-lg text-gray-300 hover:text-white transition-colors"
-            >
-              About
-            </a>
-            <a
-              href="#accademics"
-              className="text-lg text-gray-300 hover:text-white transition-colors"
-            >
-              Academics
-            </a>
-            <a
-              href="#projects"
-              className="text-lg text-gray-300 hover:text-white transition-colors"
-            >
-              Projects
-            </a>
-            <a
-              href="#certificate"
-              className="text-lg text-gray-300 hover:text-white transition-colors"
-            >
-              Certificate
-            </a>
-            <a
-              href="#contact"
-              className="text-lg text-gray-300 hover:text-white transition-colors"
-            >
-              Contact
-            </a>
-          </div>
+          <button
+            className="md:hidden text-white p-2 -mr-2"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-label="Open menu"
+          >
+            <Menu size={22} />
+          </button>
         </div>
       </div>
     </nav>
