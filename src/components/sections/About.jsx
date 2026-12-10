@@ -1,52 +1,51 @@
-import { Trophy } from "lucide-react";
 import { RevealOnScroll } from "../RevealOnScroll";
-import { SectionHeading } from "../SectionHeading";
-import { Education } from "../Education";
-import { PersonalDetails } from "../Personaldetails";
-import SkillsStack from "../SkillsStack";
-import { achievements, skills } from "../../data/profile";
+import { Section, SectionHeading } from "../SectionHeading";
+import { profile, stack } from "../../data/profile";
 
-export const About = () => (
-  <section id="about" className="py-28 px-4">
-    <div className="max-w-6xl mx-auto">
+export const About = () => {
+  const details = [
+    { label: "Location", value: profile.location },
+    { label: "Languages", value: profile.languages.join(" · ") },
+    { label: "Email", value: profile.email, href: `mailto:${profile.email}` },
+  ];
+
+  return (
+    <Section id="about">
       <RevealOnScroll>
-        <SectionHeading
-          eyebrow="About me"
-          title="A little about who I am"
-          subtitle="A First Class Honours Computer Science graduate who enjoys backend engineering — designing APIs, wiring up auth and payments, and making systems easy to debug. I'm used to agile teams, testing my code properly, and explaining things clearly."
-        />
-        <div className="grid gap-5 lg:grid-cols-5">
-          <div className="lg:col-span-3">
-            <Education />
-          </div>
-          <div className="lg:col-span-2">
-            <PersonalDetails />
-          </div>
-        </div>
-
-        <div className="mt-5 grid gap-5 md:grid-cols-3">
-          {achievements.map((a) => (
-            <div key={a.title} className="card card-hover flex gap-4 p-6">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-amber-400/10 text-amber-300">
-                <Trophy size={18} />
-              </span>
-              <div>
-                <p className="font-semibold text-white leading-snug">{a.title}</p>
-                <p className="mt-1 text-sm text-gray-400">
-                  {a.detail} · {a.year}
-                </p>
-              </div>
+        <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr]">
+          <div>
+            <SectionHeading eyebrow="About me" title="A bit about who I am" />
+            <div className="space-y-5 text-lg leading-relaxed text-muted">
+              {profile.bio.map((p) => (
+                <p key={p.slice(0, 20)}>{p}</p>
+              ))}
             </div>
-          ))}
+            <dl className="mt-8 grid gap-4 sm:grid-cols-3">
+              {details.map((d) => (
+                <div key={d.label}>
+                  <dt className="text-xs uppercase tracking-wider text-subtle">{d.label}</dt>
+                  <dd className="mt-1 break-all text-sm text-fg">
+                    {d.href ? <a href={d.href} className="hover:text-accent-text">{d.value}</a> : d.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div className="panel self-start p-7 md:p-9 lg:mt-20">
+            <h3 className="text-lg font-semibold text-fg">Stack & tools</h3>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {stack.map((s) => (
+                <span key={s} className="rounded-full border border-line bg-surface-2 px-3.5 py-1.5 text-sm text-fg">
+                  {s}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
       </RevealOnScroll>
-
-      <RevealOnScroll className="mt-24">
-        <SectionHeading eyebrow="Toolbox" title="Skills & technologies" />
-        <SkillsStack skills={skills} />
-      </RevealOnScroll>
-    </div>
-  </section>
-);
+    </Section>
+  );
+};
 
 export default About;

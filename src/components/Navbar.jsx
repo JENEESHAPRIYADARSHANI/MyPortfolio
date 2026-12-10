@@ -1,33 +1,31 @@
 import { useEffect, useState } from "react";
-import { Menu } from "lucide-react";
+import { ArrowRight, Menu } from "lucide-react";
 import { navLinks } from "./navLinks";
+import { ThemeToggle } from "./ThemeToggle";
+
+export const Logo = () => (
+  <a href="#home" className="font-display text-xl font-semibold tracking-wide text-fg">
+    JENEESHA<span className="text-accent">.</span>
+  </a>
+);
 
 export const Navbar = ({ menuOpen, setMenuOpen }) => {
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState("#home");
+  const [active, setActive] = useState("");
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
   }, [menuOpen]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => setScrolled(window.scrollY > 10);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(`#${e.target.id}`);
-        });
-      },
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(`#${e.target.id}`)),
       { rootMargin: "-45% 0px -50% 0px" }
     );
-    navLinks.forEach(({ href }) => {
-      const el = document.querySelector(href);
-      if (el) observer.observe(el);
-    });
-
+    document.querySelectorAll("section[id]").forEach((el) => observer.observe(el));
     return () => {
       window.removeEventListener("scroll", onScroll);
       observer.disconnect();
@@ -36,43 +34,35 @@ export const Navbar = ({ menuOpen, setMenuOpen }) => {
 
   return (
     <nav
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled ? "py-3" : "py-5"
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        scrolled ? "border-b border-line bg-bg/80 backdrop-blur-md" : "border-b border-transparent"
       }`}
     >
-      <div className="max-w-6xl mx-auto px-4">
-        <div
-          className={`flex items-center justify-between rounded-full px-5 h-14 transition-all duration-300 ${
-            scrolled
-              ? "bg-panel/70 backdrop-blur-xl border border-white/10 shadow-lg shadow-black/30"
-              : "border border-transparent"
-          }`}
-        >
-          <a href="#home" className="flex items-center gap-2 font-semibold text-white">
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-accent to-accent-2 text-sm font-bold text-ink">
-              J
-            </span>
-            <span className="tracking-tight">Jeneesha</span>
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+        <Logo />
+
+        <div className="hidden items-center gap-8 lg:flex">
+          {navLinks.map(({ href, label }) => (
+            <a
+              key={href}
+              href={href}
+              className={`text-sm transition-colors ${active === href ? "text-fg" : "text-muted hover:text-fg"}`}
+            >
+              {label}
+            </a>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-3">
+          <ThemeToggle />
+          <a
+            href="#contact"
+            className="hidden items-center gap-1.5 rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:brightness-110 sm:inline-flex"
+          >
+            Let's talk <ArrowRight size={15} />
           </a>
-
-          <div className="hidden md:flex items-center gap-1">
-            {navLinks.map(({ href, label }) => (
-              <a
-                key={href}
-                href={href}
-                className={`relative rounded-full px-4 py-2 text-sm transition-colors ${
-                  active === href
-                    ? "text-white bg-white/10"
-                    : "text-gray-400 hover:text-white"
-                }`}
-              >
-                {label}
-              </a>
-            ))}
-          </div>
-
           <button
-            className="md:hidden text-white p-2 -mr-2"
+            className="p-2 -mr-2 text-fg lg:hidden"
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label="Open menu"
           >

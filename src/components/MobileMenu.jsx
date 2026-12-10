@@ -1,34 +1,37 @@
-import { X } from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
 import { navLinks } from "./navLinks";
+import { Logo } from "./Navbar";
 
-export const MobileMenu = ({ menuOpen, setMenuOpen }) => {
-  return (
-    <div
-      className={`fixed inset-0 z-[60] flex flex-col items-center justify-center bg-ink/95 backdrop-blur-xl transition-all duration-300 md:hidden ${
-        menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-      }`}
-    >
-      <button
-        onClick={() => setMenuOpen(false)}
-        className="absolute top-6 right-6 text-white p-2"
-        aria-label="Close menu"
-      >
-        <X size={26} />
+export const MobileMenu = ({ menuOpen, setMenuOpen }) => (
+  <div
+    className={`fixed inset-0 z-[60] bg-bg transition-opacity duration-200 lg:hidden ${
+      menuOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
+    }`}
+  >
+    <div className="flex h-16 items-center justify-between border-b border-line px-5">
+      <Logo />
+      <button onClick={() => setMenuOpen(false)} className="p-2 -mr-2 text-fg" aria-label="Close menu">
+        <X size={22} />
       </button>
-
-      {navLinks.map(({ href, label }, i) => (
+    </div>
+    <nav className="px-5 py-4">
+      {navLinks.map(({ href, label }) => (
         <a
           key={href}
           href={href}
           onClick={() => setMenuOpen(false)}
-          style={{ transitionDelay: menuOpen ? `${i * 50}ms` : "0ms" }}
-          className={`my-3 text-3xl font-semibold text-white transition-all duration-300 hover:text-accent ${
-            menuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-          }`}
+          className="block border-b border-line py-4 font-display text-xl text-fg"
         >
           {label}
         </a>
       ))}
-    </div>
-  );
-};
+      <a
+        href="#contact"
+        onClick={() => setMenuOpen(false)}
+        className="mt-8 inline-flex items-center gap-2 rounded-full bg-brand px-5 py-3 font-semibold text-white"
+      >
+        Let's talk <ArrowRight size={16} />
+      </a>
+    </nav>
+  </div>
+);

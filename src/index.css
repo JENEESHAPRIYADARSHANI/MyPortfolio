@@ -1,15 +1,65 @@
 @import "tailwindcss";
 
-@theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --color-ink: #07080d;
-  --color-panel: #0e1018;
-  --color-accent: #7c8cff;
-  --color-accent-2: #22d3ee;
+/* Theme tokens: dark by default, `.light` on <html> switches them. */
+/* Palette drawn from the Hastha logo: ocean blue → violet on deep navy. */
+:root {
+  --bg: #0a0e1f;
+  --surface: #10152c;
+  --surface-2: #171d3a;
+  --line: rgba(148, 160, 255, 0.13);
+  --fg: #eef0ff;
+  --muted: #a4abc9;
+  --subtle: #6f789c;
+  --accent: #6c5cff;
+  --accent-2: #2b8cff;
+  --accent-text: #a99fff;
+  --accent-soft: rgba(108, 92, 255, 0.15);
+  --pill: #ffffff;
+  --pill-fg: #0a0e1f;
+  --glow: rgba(64, 110, 255, 0.18);
+  --glow-2: rgba(130, 90, 255, 0.16);
+  color-scheme: dark;
+}
+
+:root.light {
+  --bg: #f6f7fc;
+  --surface: #ffffff;
+  --surface-2: #eef0fa;
+  --line: rgba(30, 40, 90, 0.11);
+  --fg: #0e1430;
+  --muted: #4a5276;
+  --subtle: #6b7394;
+  --accent: #5b4ae8;
+  --accent-2: #1f6fe5;
+  --accent-text: #4a38d6;
+  --accent-soft: rgba(91, 74, 232, 0.1);
+  --pill: #0e1430;
+  --pill-fg: #ffffff;
+  --glow: rgba(43, 140, 255, 0.12);
+  --glow-2: rgba(108, 92, 255, 0.1);
+  color-scheme: light;
+}
+
+@theme inline {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "DM Sans", ui-sans-serif, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-pill: var(--pill);
+  --color-pill-fg: var(--pill-fg);
 }
 
 html {
+  font-size: 106.25%; /* 17px base: text one step larger across the site */
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
 }
@@ -19,122 +69,74 @@ body {
   margin: 0;
   padding: 0;
   font-family: var(--font-sans);
-  background: var(--color-ink);
-  color: #e5e7eb;
+  background: var(--bg);
+  color: var(--fg);
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 ::selection {
-  background: rgba(124, 140, 255, 0.35);
+  background: var(--accent);
+  color: #fff;
 }
 
-/* Subtle grid backdrop */
-.bg-grid {
-  background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse at center top, black 30%, transparent 75%);
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
 }
 
-.text-gradient {
-  background: linear-gradient(90deg, #a5b4fc, #7c8cff 40%, #22d3ee);
+/* Soft accent glows in the page background */
+.page-glow {
+  background:
+    radial-gradient(640px 440px at 90% 16%, var(--glow), transparent 70%),
+    radial-gradient(560px 400px at 2% 72%, var(--glow-2), transparent 70%);
+}
+
+/* Brand gradient, as in the Hastha logo */
+.bg-brand {
+  background: linear-gradient(120deg, var(--accent-2), var(--accent));
+}
+.text-brand {
+  background: linear-gradient(100deg, var(--accent-2), var(--accent) 70%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Glass card */
-.card {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
-  border: 1px solid rgba(255, 255, 255, 0.08);
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 1.25rem;
-  backdrop-filter: blur(12px);
-  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+.panel-hover:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  transform: translateY(-3px);
 }
 
-.card-hover:hover {
-  border-color: rgba(124, 140, 255, 0.45);
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px -20px rgba(124, 140, 255, 0.35);
-}
-
-.chip {
+.tag {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.3rem 0.75rem;
+  padding: 0.25rem 0.7rem;
   border-radius: 999px;
-  font-size: 0.8rem;
-  background: rgba(124, 140, 255, 0.1);
-  border: 1px solid rgba(124, 140, 255, 0.25);
-  color: #c7d2fe;
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  scrollbar-width: none;
-}
-
-@keyframes blink {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
-  }
-}
-.animate-blink {
-  animation: blink 0.9s step-end infinite;
-}
-
-@keyframes loading {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(250%);
-  }
-}
-.animate-loading-bar {
-  animation: loading 0.9s ease infinite;
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
-}
-.animate-float {
-  animation: float 6s ease-in-out infinite;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border: 1px solid var(--line);
+  color: var(--muted);
 }
 
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
+  transform: translateY(16px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
 }
 .reveal.visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .reveal {
-    opacity: 1;
-    transform: none;
-  }
-  .animate-float,
-  .animate-blink {
-    animation: none;
-  }
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .panel-hover:hover { transform: none; }
 }
