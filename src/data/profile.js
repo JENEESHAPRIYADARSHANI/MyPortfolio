@@ -193,7 +193,6 @@ export const degree = {
   completed: "11 Nov 2026",
   conferred: "1 Dec 2026",
   period: "2022 – 2026",
-  studentId: "26969",
 };
 
 // Module results from the official academic transcript.

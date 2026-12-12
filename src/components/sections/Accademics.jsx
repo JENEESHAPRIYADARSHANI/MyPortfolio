@@ -1,15 +1,8 @@
 import { useState } from "react";
-import { FileText, Trophy } from "lucide-react";
+import { Trophy } from "lucide-react";
 import { RevealOnScroll } from "../RevealOnScroll";
 import { Section, SectionHeading } from "../SectionHeading";
 import { achievements, degree, education, transcript } from "../../data/profile";
-import transcriptPdf from "../../assets/Jeneesha_Priyadarshani_Transcript.pdf";
-import certificatePdf from "../../assets/Jeneesha_Priyadarshani_Degree_Certificate.pdf";
-
-const documents = [
-  { label: "Academic transcript", file: transcriptPdf },
-  { label: "Degree certificate", file: certificatePdf },
-];
 
 const gradeStyle = (g) =>
   g.startsWith("A") ? "bg-accent-soft text-accent-text" : "border border-line text-muted";
@@ -57,17 +50,6 @@ export const Accademics = () => {
               >
                 {open ? "Hide module results" : "View module results"}
               </button>
-              {documents.map((d) => (
-                <a
-                  key={d.label}
-                  href={d.file}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-medium text-fg transition hover:border-accent"
-                >
-                  <FileText size={15} /> {d.label}
-                </a>
-              ))}
             </div>
           </article>
 
